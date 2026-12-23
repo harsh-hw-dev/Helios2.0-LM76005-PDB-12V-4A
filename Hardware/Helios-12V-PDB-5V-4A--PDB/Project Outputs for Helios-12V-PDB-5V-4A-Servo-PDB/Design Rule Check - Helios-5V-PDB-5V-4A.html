@@ -1,0 +1,464 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD25\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">23-12-2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">01:47:16</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc" class="file"><acronym title="C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc">C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">40</td></tr>
+</table>
+</td>
+</table><a name="IDWS042A2TFCTWLYT1AIUFTXLASLQIAKRR3UCH5XEOG3ZMSI3WI32H"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID3IR32TO3SZLUJYIG3DZXON00LFMFGCIKL5K05OI21XQJHOCOMWQJ">Clearance Constraint (Gap=0.102mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDQSM0HJ2Z1UJVOUWUSKFM0UJT0ICPK2DDW55VJAH3JJ4H5EOIMHGO">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5NQ1X35H4UN1KBWQXCPDIK1LLKRC3R00MJSFKCNZA5XPF43DMLTL">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDCZOPOCCMQ4MVGACW3QEXJNEDTGYXAROITIODGFLR3AZF3HLZT1SD">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDOJ02RJOQ3L0ZF1Y1QAAQ0ABFEFNDT2FD0J3RQ4P4W1EAJ3H1ZLCF">Width Constraint (Min=0.102mm) (Max=0.254mm) (Preferred=0.152mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID3G4Z41T0MGX4BTOQS5WGX5MTPLKMVM5V0NBKXCCO21K53TFKXYWM">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDBLSGRY4Z2QK5OQCIK5B4VNO5KDUDMYZFCL0KMJKWJ2YPE1Y13UZH">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDE1ZGFZFZPXJMOAKBGP2ZXQUHNEOLDBFHMFYU3LKO2XFEKEHMQRE">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDY1T10DSDZAQGN5CFYE2IR15QCFLTOG51XWMQEAK22LRQZV30VNLF">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID4HQLPQB3SVFPNLBRKVEC25JM1PH2SSJXIF4CASKM3BMGUQBA3TB">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">37</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5BVYVUF3K1AGC05PVZ4TEM12QH5TE2WANZKG2FEIDW4ZFTJLNFQK">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAN3Y13TGVLFEHD5Z2YPIP4BYWOKKMFY0NNCEB2P450YT5IMOLOXJ">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPMLBIYVKE4VTCS23POW5DCBLLJNFV3DQQNHLN2BGJ32MYWNPEKOF">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDSWKT1TCFDLYGJDLHI2C11RIPSOM3GSMR1AJMSNPLZ3JZ13FGFLWG">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">40</td>
+</tr>
+</table><br><a name="IDY1T10DSDZAQGN5CFYE2IR15QCFLTOG51XWMQEAK22LRQZV30VNLF"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3674.199mil|Location2.X=3685.449mil|Location1.Y=3901.741mil|Location2.Y=3912.991mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3674.199mil|Location2.X=3685.449mil|Location1.Y=3901.741mil|Location2.Y=3912.991mil|Absolute=True">Hole To Hole Clearance Constraint: (0.219mm &lt; 0.254mm) Between Via (93.468mm,98.988mm) from Top Layer to Bottom Layer And Via (93.468mm,99.507mm) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID4HQLPQB3SVFPNLBRKVEC25JM1PH2SSJXIF4CASKM3BMGUQBA3TB"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2537.948mil|Location2.X=2549.198mil|Location1.Y=4069.371mil|Location2.Y=4080.621mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2537.948mil|Location2.X=2549.198mil|Location1.Y=4069.371mil|Location2.Y=4080.621mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.091mm &lt; 0.254mm) Between Pad Free-9(67.091mm,105.074mm) on Top Layer And Via (64.607mm,103.234mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.091mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2566.475mil|Location2.X=2577.725mil|Location1.Y=4069.371mil|Location2.Y=4080.621mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2566.475mil|Location2.X=2577.725mil|Location1.Y=4069.371mil|Location2.Y=4080.621mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.091mm &lt; 0.254mm) Between Pad Free-9(67.091mm,105.074mm) on Top Layer And Via (65.331mm,103.234mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.091mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2595.003mil|Location2.X=2606.253mil|Location1.Y=4069.371mil|Location2.Y=4080.621mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2595.003mil|Location2.X=2606.253mil|Location1.Y=4069.371mil|Location2.Y=4080.621mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.091mm &lt; 0.254mm) Between Pad Free-9(67.091mm,105.074mm) on Top Layer And Via (66.056mm,103.234mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.091mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2623.53mil|Location2.X=2634.78mil|Location1.Y=4069.371mil|Location2.Y=4080.621mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2623.53mil|Location2.X=2634.78mil|Location1.Y=4069.371mil|Location2.Y=4080.621mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.091mm &lt; 0.254mm) Between Pad Free-9(67.091mm,105.074mm) on Top Layer And Via (66.781mm,103.234mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.091mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2652.058mil|Location2.X=2663.308mil|Location1.Y=4069.371mil|Location2.Y=4080.621mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2652.058mil|Location2.X=2663.308mil|Location1.Y=4069.371mil|Location2.Y=4080.621mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.091mm &lt; 0.254mm) Between Pad Free-9(67.091mm,105.074mm) on Top Layer And Via (67.505mm,103.234mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.091mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2680.586mil|Location2.X=2691.836mil|Location1.Y=4069.371mil|Location2.Y=4080.621mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2680.586mil|Location2.X=2691.836mil|Location1.Y=4069.371mil|Location2.Y=4080.621mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.091mm &lt; 0.254mm) Between Pad Free-9(67.091mm,105.074mm) on Top Layer And Via (68.23mm,103.234mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.091mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2709.113mil|Location2.X=2720.363mil|Location1.Y=4069.371mil|Location2.Y=4080.621mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2709.113mil|Location2.X=2720.363mil|Location1.Y=4069.371mil|Location2.Y=4080.621mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.091mm &lt; 0.254mm) Between Pad Free-9(67.091mm,105.074mm) on Top Layer And Via (68.954mm,103.234mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.091mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3562.765mil|Location2.X=3574.015mil|Location1.Y=3651.501mil|Location2.Y=3662.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3562.765mil|Location2.X=3574.015mil|Location1.Y=3651.501mil|Location2.Y=3662.751mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.216mm &lt; 0.254mm) Between Pad R1-1(91.092mm,93.142mm) on Top Layer And Pad R1-2(90.182mm,93.142mm) on Top Layer [Top Solder] Mask Sliver [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3485.538mil|Location2.X=3496.788mil|Location1.Y=3651.501mil|Location2.Y=3662.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3485.538mil|Location2.X=3496.788mil|Location1.Y=3651.501mil|Location2.Y=3662.751mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.216mm &lt; 0.254mm) Between Pad R2-1(89.131mm,93.142mm) on Top Layer And Pad R2-2(88.221mm,93.142mm) on Top Layer [Top Solder] Mask Sliver [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3639.992mil|Location2.X=3651.242mil|Location1.Y=3651.501mil|Location2.Y=3662.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3639.992mil|Location2.X=3651.242mil|Location1.Y=3651.501mil|Location2.Y=3662.751mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.216mm &lt; 0.254mm) Between Pad R3-1(93.054mm,93.142mm) on Top Layer And Pad R3-2(92.144mm,93.142mm) on Top Layer [Top Solder] Mask Sliver [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3717.219mil|Location2.X=3728.469mil|Location1.Y=3651.501mil|Location2.Y=3662.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3717.219mil|Location2.X=3728.469mil|Location1.Y=3651.501mil|Location2.Y=3662.751mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.216mm &lt; 0.254mm) Between Pad R4-1(95.015mm,93.142mm) on Top Layer And Pad R4-2(94.105mm,93.142mm) on Top Layer [Top Solder] Mask Sliver [0.216mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3922.958mil|Location2.Y=3934.208mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3922.958mil|Location2.Y=3934.208mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-1(89.822mm,100.036mm) on Top Layer And Pad U1-2(89.822mm,99.536mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3745.792mil|Location2.Y=3757.042mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3745.792mil|Location2.Y=3757.042mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-10(89.822mm,95.536mm) on Top Layer And Pad U1-11(89.822mm,95.036mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3765.477mil|Location2.Y=3776.727mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3765.477mil|Location2.Y=3776.727mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-10(89.822mm,95.536mm) on Top Layer And Pad U1-9(89.822mm,96.036mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3582.84mil|Location2.X=3594.09mil|Location1.Y=3730.782mil|Location2.Y=3742.032mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3582.84mil|Location2.X=3594.09mil|Location1.Y=3730.782mil|Location2.Y=3742.032mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-12(90.897mm,94.636mm) on Top Layer And Pad U1-13(91.397mm,94.636mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3602.525mil|Location2.X=3613.775mil|Location1.Y=3730.782mil|Location2.Y=3742.032mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3602.525mil|Location2.X=3613.775mil|Location1.Y=3730.782mil|Location2.Y=3742.032mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-13(91.397mm,94.636mm) on Top Layer And Pad U1-14(91.897mm,94.636mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3622.21mil|Location2.X=3633.46mil|Location1.Y=3730.782mil|Location2.Y=3742.032mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3622.21mil|Location2.X=3633.46mil|Location1.Y=3730.782mil|Location2.Y=3742.032mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-14(91.897mm,94.636mm) on Top Layer And Pad U1-15(92.397mm,94.636mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3745.792mil|Location2.Y=3757.042mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3745.792mil|Location2.Y=3757.042mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-16(93.472mm,95.036mm) on Top Layer And Pad U1-17(93.472mm,95.536mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3765.477mil|Location2.Y=3776.727mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3765.477mil|Location2.Y=3776.727mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-17(93.472mm,95.536mm) on Top Layer And Pad U1-18(93.472mm,96.036mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3785.162mil|Location2.Y=3796.412mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3785.162mil|Location2.Y=3796.412mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-18(93.472mm,96.036mm) on Top Layer And Pad U1-19(93.472mm,96.536mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3804.847mil|Location2.Y=3816.097mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3804.847mil|Location2.Y=3816.097mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-19(93.472mm,96.536mm) on Top Layer And Pad U1-20(93.472mm,97.036mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3903.273mil|Location2.Y=3914.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3903.273mil|Location2.Y=3914.523mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-2(89.822mm,99.536mm) on Top Layer And Pad U1-3(89.822mm,99.036mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3824.532mil|Location2.Y=3835.782mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3824.532mil|Location2.Y=3835.782mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-20(93.472mm,97.036mm) on Top Layer And Pad U1-21(93.472mm,97.536mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3844.218mil|Location2.Y=3855.468mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3844.218mil|Location2.Y=3855.468mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-21(93.472mm,97.536mm) on Top Layer And Pad U1-22(93.472mm,98.036mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3863.903mil|Location2.Y=3875.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3863.903mil|Location2.Y=3875.153mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-22(93.472mm,98.036mm) on Top Layer And Pad U1-23(93.472mm,98.536mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3883.588mil|Location2.Y=3894.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3883.588mil|Location2.Y=3894.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-23(93.472mm,98.536mm) on Top Layer And Pad U1-24(93.472mm,99.036mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3903.273mil|Location2.Y=3914.523mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3903.273mil|Location2.Y=3914.523mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-24(93.472mm,99.036mm) on Top Layer And Pad U1-25(93.472mm,99.536mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3922.958mil|Location2.Y=3934.208mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3660.841mil|Location2.X=3672.091mil|Location1.Y=3922.958mil|Location2.Y=3934.208mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-25(93.472mm,99.536mm) on Top Layer And Pad U1-26(93.472mm,100.036mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3622.21mil|Location2.X=3633.46mil|Location1.Y=3959.129mil|Location2.Y=3970.379mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3622.21mil|Location2.X=3633.46mil|Location1.Y=3959.129mil|Location2.Y=3970.379mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-27(92.397mm,100.436mm) on Top Layer And Pad U1-28(91.897mm,100.436mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3602.525mil|Location2.X=3613.775mil|Location1.Y=3959.129mil|Location2.Y=3970.379mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3602.525mil|Location2.X=3613.775mil|Location1.Y=3959.129mil|Location2.Y=3970.379mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-28(91.897mm,100.436mm) on Top Layer And Pad U1-29(91.397mm,100.436mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3582.84mil|Location2.X=3594.09mil|Location1.Y=3959.129mil|Location2.Y=3970.379mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3582.84mil|Location2.X=3594.09mil|Location1.Y=3959.129mil|Location2.Y=3970.379mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-29(91.397mm,100.436mm) on Top Layer And Pad U1-30(90.897mm,100.436mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3883.588mil|Location2.Y=3894.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3883.588mil|Location2.Y=3894.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-3(89.822mm,99.036mm) on Top Layer And Pad U1-4(89.822mm,98.536mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3863.903mil|Location2.Y=3875.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3863.903mil|Location2.Y=3875.153mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-4(89.822mm,98.536mm) on Top Layer And Pad U1-5(89.822mm,98.036mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3844.218mil|Location2.Y=3855.468mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3844.218mil|Location2.Y=3855.468mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-5(89.822mm,98.036mm) on Top Layer And Pad U1-6(89.822mm,97.536mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3824.532mil|Location2.Y=3835.782mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3824.532mil|Location2.Y=3835.782mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-6(89.822mm,97.536mm) on Top Layer And Pad U1-7(89.822mm,97.036mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3804.847mil|Location2.Y=3816.097mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3804.847mil|Location2.Y=3816.097mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-7(89.822mm,97.036mm) on Top Layer And Pad U1-8(89.822mm,96.536mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3785.162mil|Location2.Y=3796.412mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.208mil|Location2.X=3555.458mil|Location1.Y=3785.162mil|Location2.Y=3796.412mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.25mm &lt; 0.254mm) Between Pad U1-8(89.822mm,96.536mm) on Top Layer And Pad U1-9(89.822mm,96.036mm) on Top Layer [Top Solder] Mask Sliver [0.25mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID5BVYVUF3K1AGC05PVZ4TEM12QH5TE2WANZKG2FEIDW4ZFTJLNFQK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4049.828mil|Location2.X=4061.078mil|Location1.Y=3992.684mil|Location2.Y=4003.934mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4049.828mil|Location2.X=4061.078mil|Location1.Y=3992.684mil|Location2.Y=4003.934mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.25mm &lt; 0.254mm) Between Pad D1-K(104.521mm,100.682mm) on Top Layer And Track (101.521mm,101.782mm)(107.521mm,101.782mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.25mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDAN3Y13TGVLFEHD5Z2YPIP4BYWOKKMFY0NNCEB2P450YT5IMOLOXJ"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2936.045mil|Location2.X=2947.295mil|Location1.Y=3531.519mil|Location2.Y=3542.769mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\saini\OneDrive\Desktop\Surat project Series\aerobuck-tiLM76005-20w\Helios-5V-PDB-5V-4A-Servo-PDB\Hardware\Helios-5V-PDB-5V-4A-Servo-PDB\Helios-5V-PDB-5V-4A.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2936.045mil|Location2.X=2947.295mil|Location1.Y=3531.519mil|Location2.Y=3542.769mil|Absolute=True">Silk To Silk Clearance Constraint: (0.169mm &lt; 0.254mm) Between Text "Helios-PDB-5V-4A" (73.566mm,90.026mm) on Top Overlay And Text "V1.0 R0.1" (73.566mm,88.756mm) on Top Overlay Silk Text to Silk Clearance [0.169mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>
